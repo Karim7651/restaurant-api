@@ -29,7 +29,7 @@ Inside the `src/scripts` directory, you will find:
 ```bash
 src/
 ├── scripts/
-│   ├── test-cases.xlsx
-│   ├── fix-data.script.ts
+│   ├── testCases.xlsx
+│   ├── transformAndSaveToMongoDB.ts
 │   └── ...
 ```
