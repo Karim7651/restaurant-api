@@ -18,7 +18,7 @@ export class User {
   lastName!: string;
 
   @Prop({ type: [{ type: Types.ObjectId, ref: 'Cuisine' }] })
-  favoriteCuisines!: Types.ObjectId[]; //
+  favoriteCuisines!: Types.ObjectId[];
 }
 export const UserSchema = SchemaFactory.createForClass(User);
 

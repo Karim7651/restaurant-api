@@ -71,7 +71,7 @@ export class RestaurantsService {
           },
           distanceField: 'distance',
           spherical: true,
-          maxDistance: 1000,
+          maxDistance: 1000, // in meteres by default
         },
       },
       {

@@ -55,5 +55,6 @@ RestaurantSchema.pre<RestaurantDocument>('save', function () {
 });
 
 RestaurantSchema.index({ location: '2dsphere' });
-RestaurantSchema.index({ cuisines: 1 });
-RestaurantSchema.index({ slug: 1 });
+RestaurantSchema.index({ cuisines: 1 }); //for quick lookup restaurants by cuisine
+RestaurantSchema.index({ slug: 1 }); //for quick lookup restaurants by slug which is usaully used in front-end to make url
+//SEO friendly

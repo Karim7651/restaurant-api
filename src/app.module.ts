@@ -10,6 +10,7 @@ import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor';
 import { CuisinesModule } from './cuisines/cuisines.module';
+import { Brand, BrandSchema } from './entities/brand-schema';
 
 const envValidationSchema = Joi.object({
   MONGO_URL: Joi.string().required(),
@@ -27,7 +28,10 @@ const envValidationSchema = Joi.object({
       validationSchema: envValidationSchema,
     }),
     MongooseModule.forRootAsync({
-      imports: [ConfigModule],
+      imports: [
+        ConfigModule,
+        MongooseModule.forFeature([{ name: Brand.name, schema: BrandSchema }]), //part 2 of the assignment
+      ],
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
         uri: config.get<string>('MONGO_URL'),

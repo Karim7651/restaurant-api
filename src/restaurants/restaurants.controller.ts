@@ -20,6 +20,11 @@ export class RestaurantsController {
   }
 
   @Get()
+  @ApiResponse({
+    status: 200,
+    description: 'Found restaurants nearby',
+  })
+  @ApiOperation({ summary: 'Find all restaurants' })
   findAll(@Query() query: FindRestaurantsQueryDto) {
     return this.restaurantsService.findAll(query);
   }
@@ -37,7 +42,7 @@ export class RestaurantsController {
   @ApiParam({
     name: 'identifier',
     description: 'Restaurant Mongo ObjectId OR slug',
-    example: ' 665f1c2a9a1b2c3d4e5f6a7b OR alex-restaurant ',
+    example: ' 665f1c2a9a1b2c3d4e5f6a7b OR alex-restaurant',
   })
   @ApiResponse({
     status: 200,

@@ -1,5 +1,5 @@
 import sanitizeHtml from 'sanitize-html';
-
+//anti xss
 //not allowing any html tag or attribute, we simply don't need it for our app
 //if we were storing snippets of code we'd have to adjust our strategy
 export function sanitize(value: unknown): unknown {

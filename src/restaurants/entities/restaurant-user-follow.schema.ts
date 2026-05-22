@@ -20,5 +20,5 @@ export const RestaurantUserFollowSchema =
 
 RestaurantUserFollowSchema.index(
   { userId: 1, restaurantId: 1 },
-  { unique: true }, // enforce unique constraint so users can't follow same restaurant twice
+  { unique: true }, //enforce unique constraint so users can't follow same restaurant twice
 );
