@@ -1,6 +1,5 @@
 import { HydratedDocument, Types } from 'mongoose';
 import { Schema, Prop, SchemaFactory } from '@nestjs/mongoose';
-import { Cuisine } from 'src/restaurants/entities/cusisines.schema';
 
 export type UserDocument = HydratedDocument<User>;
 
@@ -18,7 +17,7 @@ export class User {
   @Prop({ required: true, trim: true })
   lastName!: string;
 
-  @Prop({ type: [{ type: Types.ObjectId, ref: Cuisine.name }] })
+  @Prop({ type: [{ type: Types.ObjectId, ref: 'Cuisine' }] })
   favoriteCuisines!: Types.ObjectId[]; //
 }
 export const UserSchema = SchemaFactory.createForClass(User);

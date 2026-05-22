@@ -15,10 +15,10 @@ export class RestaurantUserFollow {
   restaurantId!: Types.ObjectId;
 }
 
-export const UserRestaurantFollowSchema =
+export const RestaurantUserFollowSchema =
   SchemaFactory.createForClass(RestaurantUserFollow);
 
-UserRestaurantFollowSchema.index(
+RestaurantUserFollowSchema.index(
   { userId: 1, restaurantId: 1 },
   { unique: true }, // enforce unique constraint so users can't follow same restaurant twice
 );

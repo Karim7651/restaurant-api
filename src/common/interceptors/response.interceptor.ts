@@ -13,7 +13,7 @@ export class ResponseInterceptor implements NestInterceptor {
       map((data: unknown) => ({
         success: true,
         message: 'OK',
-        data,
+        items: data,
       })),
     );
   }

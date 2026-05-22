@@ -53,7 +53,7 @@ export class GlobalExceptionFilter implements ExceptionFilter {
 
       //handles duplicates
       if (exception.code === 11000) {
-        status = HttpStatus.BAD_REQUEST; // bad request or conflict works here both are okay
+        status = HttpStatus.CONFLICT;
         const field = Object.keys(exception.keyValue ?? {})[0] ?? 'field';
         const friendlyField = field === 'slug' ? 'English Name' : field; // just a friendly msg for dup slug
         message = `${friendlyField} already exists`;

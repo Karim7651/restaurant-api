@@ -1,6 +1,5 @@
 import { HydratedDocument, Types } from 'mongoose';
 import { Schema, Prop, SchemaFactory } from '@nestjs/mongoose';
-import { Cuisine } from './cusisines.schema';
 import slugify from 'slugify';
 
 export type RestaurantDocument = HydratedDocument<Restaurant>;
@@ -21,7 +20,7 @@ export class Restaurant {
 
   @Prop({
     required: [true, 'Cuisines are required'],
-    type: [{ type: Types.ObjectId, ref: Cuisine.name }],
+    type: [{ type: Types.ObjectId, ref: 'Cuisine' }],
     validate: [
       (val: Types.ObjectId[]) => val.length >= 1 && val.length <= 3,
       'Restaurant must have between 1 and 3 cuisines',
@@ -53,10 +52,6 @@ RestaurantSchema.pre<RestaurantDocument>('save', function () {
     return;
   }
   this.slug = slugify(this.nameEn);
-});
-
-RestaurantSchema.pre<RestaurantDocument>(/^find/, async function () {
-  await this.populate('cuisines');
 });
 
 RestaurantSchema.index({ location: '2dsphere' });

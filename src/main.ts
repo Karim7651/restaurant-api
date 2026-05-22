@@ -5,6 +5,7 @@ import { GlobalExceptionFilter } from './common/filters/global-exception-filter'
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import helmet from 'helmet';
 import { xssMiddleware } from './common/middlewares/xssMiddleware';
+import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -34,7 +35,12 @@ async function bootstrap() {
   });
 
   app.useGlobalFilters(new GlobalExceptionFilter(configService));
-
+  app.useGlobalPipes(
+    new ValidationPipe({
+      transform: true, //transform data types
+      whitelist: true, //remove properties to avoid overposting (user role = "ADIMN")
+    }),
+  );
   await app.listen(process.env.PORT ?? 3000);
 }
 bootstrap();
